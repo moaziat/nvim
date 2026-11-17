@@ -155,15 +155,39 @@ groups.
 | `Ctrl-s` | Save |
 | `Space c f` | Format the buffer or selection |
 | `Space u f` | Toggle format-on-save |
-| `Space u t` | Toggle GitHub light / Fluoromachine dark |
+| `Space u t` | Toggle Catppuccin Latte / Macchiato |
+| `Space u m` or `Space u p` | Toggle the horizontal Markdown preview split |
+| `Space u r` | Toggle inline Markdown rendering inside Neovim |
 | `Space t t` or `Ctrl-/` | Open a floating terminal |
 | `Space a a` | Open, focus, or hide Codex |
 | Visual `Space a q` | Ask Codex about the selection |
 | Visual `Space a e` | Request an edit to the selection |
 
+Use `:ThemeLight` or `:ThemeDark` to select a mode directly. `:ThemeToggle`
+does the same thing as `Space u t`.
+
 Inside the explorer, use `Enter` or `l` to open, `h` to close a folder, `v`
 for a vertical split, `s` for a horizontal split, and `?` for help. Folders
 are always sorted above files.
+
+### Markdown and equations
+
+Open a Markdown file and press `Space u m` to open a live preview below the
+source inside Neovim. It updates while you type, synchronizes scrolling, and
+renders headings, tables, code blocks, and common LaTeX equations. Use `$...$`
+for inline math and `$$...$$` for display math:
+
+```markdown
+The energy relation is $E = mc^2$.
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
+$$
+```
+
+Press `Space u m` again to close the split. `Space u p` is an alias, while
+`Space u r` independently toggles rendering directly in the source window. A
+browser and a full LaTeX installation are not required.
 
 ## Update
 

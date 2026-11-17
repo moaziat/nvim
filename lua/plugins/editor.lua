@@ -1,29 +1,34 @@
 return {
   {
-    "MeanderingProgrammer/render-markdown.nvim",
-    ft = { "markdown" },
-    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    "OXY2DEV/markview.nvim",
+    lazy = false,
     opts = {
-      heading = {
-        sign = false,
-        width = "block",
-        icons = { "# ", "## ", "### ", "#### ", "##### ", "###### " },
-      },
-      bullet = { icons = { "-", "+", "*" } },
-      code = { sign = false, width = "block", right_pad = 1, language_icon = false },
-      quote = { icon = ">" },
-      link = { enabled = false },
-      checkbox = {
-        unchecked = { icon = "[ ] " },
-        checked = { icon = "[x] " },
-        custom = { todo = { raw = "[-]", rendered = "[~] ", highlight = "RenderMarkdownTodo" } },
+      preview = {
+        icon_provider = "devicons",
+        splitview_winopts = {
+          split = "below",
+          height = math.max(10, math.floor(vim.o.lines * 0.4)),
+        },
       },
     },
     keys = {
       {
         "<leader>um",
-        "<cmd>RenderMarkdown toggle<CR>",
-        desc = "Toggle rendered Markdown",
+        "<cmd>Markview splitToggle<CR>",
+        ft = { "markdown", "rmd", "quarto" },
+        desc = "Toggle Markdown split preview",
+      },
+      {
+        "<leader>up",
+        "<cmd>Markview splitToggle<CR>",
+        ft = { "markdown", "rmd", "quarto" },
+        desc = "Toggle Markdown split preview",
+      },
+      {
+        "<leader>ur",
+        "<cmd>Markview toggle<CR>",
+        ft = { "markdown", "rmd", "quarto" },
+        desc = "Toggle inline Markdown rendering",
       },
     },
   },
