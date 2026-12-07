@@ -1,81 +1,41 @@
 return {
-  "catppuccin/nvim",
-  name = "catppuccin",
+  "RRethy/nvim-base16",
   lazy = false,
   priority = 1100,
   config = function()
-    require("catppuccin").setup({
-      flavour = "macchiato",
-      background = {
-        light = "latte",
-        dark = "macchiato",
-      },
-      transparent_background = false,
-      term_colors = true,
-      dim_inactive = {
-        enabled = false,
-      },
-      styles = {
-        comments = { "italic" },
-        conditionals = { "italic" },
-        functions = {},
-        keywords = { "bold" },
-        types = { "bold" },
-      },
-      auto_integrations = true,
-      integrations = {
-        blink_cmp = { style = "bordered" },
-        gitsigns = true,
-        markview = true,
-        mason = true,
-        nvimtree = true,
-        snacks = { enabled = true },
-        which_key = true,
-      },
-    })
-
     local themes = {
-      dark = {
-        background = "dark",
-        colorscheme = "catppuccin-macchiato",
-        label = "Catppuccin Macchiato",
-      },
-      light = {
-        background = "light",
-        colorscheme = "catppuccin-latte",
-        label = "Catppuccin Latte",
-      },
+      dark = { name = "Base16 Acid", colorscheme = "base16-acid" },
+      light = { name = "Ivory Light", colorscheme = "ivory-light" },
     }
-    local mode = "dark"
 
     local function apply_theme(next_mode, notify)
-      local theme = assert(themes[next_mode], "unknown theme mode: " .. tostring(next_mode))
-      vim.opt.background = theme.background
+      local theme = themes[next_mode]
       vim.cmd.colorscheme(theme.colorscheme)
-      mode = next_mode
+
       if notify then
-        vim.notify("Theme: " .. theme.label)
+        vim.notify("Theme: " .. theme.name)
       end
     end
 
-    local function toggle_theme()
-      apply_theme(mode == "dark" and "light" or "dark", true)
-    end
+    apply_theme("dark", false)
 
-    apply_theme(mode, false)
+    local function toggle_theme()
+      local next_mode = vim.o.background == "dark" and "light" or "dark"
+      apply_theme(next_mode, true)
+    end
 
     vim.api.nvim_create_user_command("ThemeDark", function()
       apply_theme("dark", true)
-    end, { desc = "Use Catppuccin Macchiato" })
+    end, { desc = "Use Base16 Acid" })
     vim.api.nvim_create_user_command("ThemeLight", function()
       apply_theme("light", true)
-    end, { desc = "Use Catppuccin Latte" })
+    end, { desc = "Use Ivory Light" })
     vim.api.nvim_create_user_command("ThemeToggle", toggle_theme, {
-      desc = "Toggle Catppuccin light / dark",
+      desc = "Toggle Ivory Light / Base16 Acid",
     })
     vim.keymap.set("n", "<leader>ut", toggle_theme, {
       silent = true,
-      desc = "Toggle Catppuccin light / dark",
+      desc = "Toggle Ivory Light / Base16 Acid",
     })
   end,
 }

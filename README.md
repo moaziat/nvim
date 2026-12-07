@@ -1,7 +1,7 @@
 # Neovim setup for macOS and Ubuntu
 
 A fast, keyboard-first Neovim configuration with completion, formatting,
-Tree-sitter highlighting, Git tools, a project-scoped file explorer, and an
+Tree-sitter highlighting, Git tools, a project file explorer, and an
 optional Codex panel.
 
 ## Supported systems
@@ -131,7 +131,7 @@ Use these commands if an automatic installation was interrupted:
 :checkhealth
 ```
 
-The file explorer, file search, text search, recent files, and Codex session
+File search, text search, recent files, and the Codex session
 remain rooted at the directory where Neovim was launched. Start Neovim from the
 project you want to work in:
 
@@ -155,7 +155,7 @@ groups.
 | `Ctrl-s` | Save |
 | `Space c f` | Format the buffer or selection |
 | `Space u f` | Toggle format-on-save |
-| `Space u t` | Toggle Catppuccin Latte / Macchiato |
+| `Space u t` | Toggle Ivory Light / Base16 Acid |
 | `Space u m` or `Space u p` | Toggle the horizontal Markdown preview split |
 | `Space u r` | Toggle inline Markdown rendering inside Neovim |
 | `Space t t` or `Ctrl-/` | Open a floating terminal |
@@ -165,10 +165,6 @@ groups.
 
 Use `:ThemeLight` or `:ThemeDark` to select a mode directly. `:ThemeToggle`
 does the same thing as `Space u t`.
-
-Inside the explorer, use `Enter` or `l` to open, `h` to close a folder, `v`
-for a vertical split, `s` for a horizontal split, and `?` for help. Folders
-are always sorted above files.
 
 ### Markdown and equations
 

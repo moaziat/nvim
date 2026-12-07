@@ -2,8 +2,8 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 -- Treat the directory Neovim was launched in as the workspace boundary. When
--- `nvim .` is used, resolve the directory argument instead. Pickers, the file
--- explorer, and Codex all share this value and will not wander into parents.
+-- `nvim .` is used, resolve the directory argument instead. Pickers and Codex
+-- share this value and will not wander into parents.
 local launch_root = (vim.uv or vim.loop).cwd() or vim.fn.getcwd()
 local first_arg = vim.fn.argv(0)
 if vim.fn.argc() == 1 and first_arg ~= "" and vim.fn.isdirectory(first_arg) == 1 then
@@ -58,12 +58,13 @@ require("core.keymaps")
 require("lazy").setup("plugins", {
   checker = { enabled = false },
   change_detection = { notify = false },
-  install = { missing = true, colorscheme = { "catppuccin-macchiato", "catppuccin-latte", "habamax" } },
+  install = { missing = true, colorscheme = { "habamax" } },
   ui = { border = "rounded" },
   performance = {
     rtp = {
       disabled_plugins = {
         "gzip",
+        "netrwPlugin",
         "tarPlugin",
         "tohtml",
         "tutor",
